@@ -13,3 +13,5 @@ Le esercitazioni sono organizzate per data. Le tracce si trovano nei file `CHALL
 | [2026-11-09](./2026-11-09) | Controllo del flusso: `while`, `do-while` e `for` | [CHALLENGE.md](./2026-11-09/CHALLENGE.md) |
 | [2026-11-16](./2026-11-16) | Puntatori, funzioni e procedure | [CHALLENGE.md](./2026-11-16/CHALLENGE.md) |
 | [2026-11-23](./2026-11-23) | Array e stringhe                | [CHALLENGE.md](./2026-11-23/CHALLENGE.md) |
+| [2026-11-30](./2026-11-30) | Strutture e matrici             | [CHALLENGE.md](./2026-11-30](./2026-11-30/CHALLENGE.md) |
+
