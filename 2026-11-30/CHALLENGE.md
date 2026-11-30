@@ -519,3 +519,7 @@ Usala per rappresentare:
 - giocatore;
 - bandiera;
 - eventuali ostacoli.
+
+[Codice](./strutture-e-matrici/07-trova-bandiera-bonus.c)
+
+
