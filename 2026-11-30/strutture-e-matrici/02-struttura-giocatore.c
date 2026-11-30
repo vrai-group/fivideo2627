@@ -21,7 +21,7 @@ int main(void)
     // Posizione giocatore: (1, 0)
     // Mosse effettuate: 1
     printf("Posizione giocatore: (%d, %d)\n", g.x, g.y);
-    printf("Mosse: %d\n", g.mosse);
+    printf("Mosse effettuate: %d\n", g.mosse);
 
     return 0;
 }
