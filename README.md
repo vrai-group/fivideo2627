@@ -15,3 +15,4 @@ Le esercitazioni sono organizzate per data. Le tracce si trovano nei file `CHALL
 |  7 | [2026-11-23](./2026-11-23) | Array e stringhe                | [CHALLENGE.md](./2026-11-23/CHALLENGE.md) |
 |  8 | [2026-11-30](./2026-11-30) | Strutture e matrici             | [CHALLENGE.md](./2026-11-30/CHALLENGE.md) |
 |  9 | [2026-12-14](./2026-12-14) | Strutture, array multidimensionali, `getchar()` e Tic-Tac-Toe | [CHALLENGE.md](./2026-12-14/CHALLENGE.md) |
+| 10 | [2026-12-16](./2026-12-16) | File di testo, `fgetc`, `fputc`, `fread` e `fwrite` | [CHALLENGE.md](./2026-12-16/CHALLENGE.md) |
