@@ -1,0 +1,2 @@
+Ciao mondo
+Questo e un file di testo.
