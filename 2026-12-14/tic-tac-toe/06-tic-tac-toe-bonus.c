@@ -18,19 +18,23 @@ int main(void)
     struct Giocatore giocatore2 = {'O', 0};
     struct Giocatore giocatoreCorrente;
     char griglia[3][3];
-    int riga, colonna;
-    int mosse = 0;
-    int vinto = 0;
+    int riga, colonna; /* indici: convertiti da 1-3 a 0-2 dopo la lettura */
+    int mosse = 0;     /* contatore: conta solo le mosse valide */
+    int vinto = 0;     /* flag: 1 quando qualcuno ha vinto */
     char scelta;
 
     // Bonus 1: scelta del simbolo con getchar()
     printf("Scegli X oppure O: ");
     scelta = getchar();
 
-    // Consuma il resto della riga, compreso '\n', prima di usare scanf().
-    // TODO: getchar() lascia '\n' nel buffer: consuma i caratteri rimasti
-    // fino a '\n' incluso, con un ciclo while.
-    /* TODO: scrivi qui il ciclo che svuota il buffer di input */
+    /* Consuma il resto della riga, compreso '\n', prima di usare scanf().
+     * getchar() lascia '\n' nel buffer: senza questo ciclo la prima
+     * scanf("%d", ...) lo troverebbe ancora li'. Il ciclo legge e scarta
+     * caratteri finche' non arriva a '\n' o alla fine dell'input. */
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF) {
+        /* scarta il carattere letto */
+    }
 
     if (scelta == 'O' || scelta == 'o') {
         giocatoreCorrente = giocatore2;
@@ -120,9 +124,49 @@ int mossaValida(char griglia[3][3], int riga, int colonna)
 
 int controllaVittoria(char griglia[3][3], char simbolo)
 {
-    // TODO: controlla le tre righe, le tre colonne e le due diagonali:
-    // se una di esse ha tre simboli uguali a 'simbolo', restituisci 1.
-    (void)griglia;
-    (void)simbolo;
+    /* Tre righe: una riga vince se tutte le sue celle sono uguali */
+    for (int riga = 0; riga < 3; riga++) {
+        int vinta = 1;
+        for (int colonna = 0; colonna < 3; colonna++) {
+            if (griglia[riga][colonna] != simbolo) {
+                vinta = 0;
+                break;
+            }
+        }
+        if (vinta) return 1;
+    }
+
+    /* Tre colonne: come per le righe */
+    for (int colonna = 0; colonna < 3; colonna++) {
+        int vinta = 1;
+        for (int riga = 0; riga < 3; riga++) {
+            if (griglia[riga][colonna] != simbolo) {
+                vinta = 0;
+                break;
+            }
+        }
+        if (vinta) return 1;
+    }
+
+    /* Diagonale principale (0,0)-(1,1)-(2,2) */
+    int vinta = 1;
+    for (int i = 0; i < 3; i++) {
+        if (griglia[i][i] != simbolo) {
+            vinta = 0;
+            break;
+        }
+    }
+    if (vinta) return 1;
+
+    /* Diagonale secondaria (0,2)-(1,1)-(2,0) */
+    vinta = 1;
+    for (int i = 0; i < 3; i++) {
+        if (griglia[i][2 - i] != simbolo) {
+            vinta = 0;
+            break;
+        }
+    }
+    if (vinta) return 1;
+
     return 0;
 }
