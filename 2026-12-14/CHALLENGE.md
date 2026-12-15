@@ -288,3 +288,53 @@ Partendo dal Tic-Tac-Toe:
 3. Qual è la differenza tra `griglia[1][2]` e `griglia[2][1]`?
 4. Quando è utile usare una `struct` invece di variabili separate?
 5. Qual è la differenza tra `scanf(" %c", &simbolo);` e `simbolo = getchar();`?
+---
+
+## Bonus 4 – Una funzione di libreria, con test
+
+Finora `controllaVittoria()` viveva dentro il file del gioco. Ma è una funzione indipendente: prende una griglia e un simbolo e dice se quel simbolo ha vinto. Può vivere da sola, in una piccola libreria fatta di tre file:
+
+- [controlla_vittoria.h](./tic-tac-toe/controlla_vittoria.h): dichiara la funzione, cioè il "contratto" — cosa fa, cosa riceve, cosa restituisce;
+- [controlla_vittoria.c](./tic-tac-toe/controlla_vittoria.c): contiene la funzione vera e propria;
+- [test_controlla_vittoria.c](./tic-tac-toe/test_controlla_vittoria.c): un programma che la mette alla prova.
+
+### L'header e le guardie
+
+L'header contiene solo la dichiarazione, protetta da una guardia:
+
+```c
+#ifndef CONTROLLA_VITTORIA_H
+#define CONTROLLA_VITTORIA_H
+
+int controllaVittoria(char griglia[3][3], char simbolo);
+
+#endif
+```
+
+Senza la guardia, includere lo stesso header due volte (direttamente, o attraverso altri header) darebbe un errore di ridefinizione. Con la guardia, la seconda inclusione viene saltata: il contenuto viene letto una sola volta. Il nome della guardia non inizia con `_` maiuscola: gli identificatori che iniziano con underscore seguito da maiuscola sono riservati all'implementazione del C, quindi si usano nomi semplici come `CONTROLLA_VITTORIA_H`.
+
+### La compilazione separata
+
+Ogni file `.c` si compila da solo, producendo un file oggetto (`.o`):
+
+```sh
+gcc -Wall -Wextra -std=c11 -c controlla_vittoria.c
+gcc -Wall -Wextra -std=c11 -c test_controlla_vittoria.c
+```
+
+Poi i file oggetto si collegano insieme in un eseguibile:
+
+```sh
+gcc controlla_vittoria.o test_controlla_vittoria.o -o test_controlla_vittoria
+./test_controlla_vittoria
+```
+
+Il vantaggio: se cambia solo il test, si ricompila solo il test; la libreria resta com'è. Ed è lo stesso meccanismo delle librerie vere: il file `.h` dice *cosa* si può usare, il file `.c` dice *come* è fatto.
+
+### Testare senza framework
+
+Il file di test non usa nessuna libreria di test: costruisce alcune griglie note e controlla che la funzione risponda come atteso. Ogni controllo che fallisce stampa un messaggio e fa terminare il programma con codice 1 (un codice di uscita diverso da zero dice al sistema che qualcosa è andato storto); se tutti i controlli passano, stampa `Tutti i test sono superati!` e restituisce 0.
+
+I casi coprono le quattro linee vincenti (riga, colonna, diagonale principale, diagonale secondaria) e due casi negativi: una vittoria di O non deve essere riconosciuta come vittoria di X, e una griglia in pareggio non deve dare vittoria a nessuno.
+
+Prova a rompere la funzione di proposito — per esempio togliendo il controllo di una diagonale — e guarda quale test fallisce per primo: è così che un test ti dice *dove* hai sbagliato, non solo *che* hai sbagliato.
