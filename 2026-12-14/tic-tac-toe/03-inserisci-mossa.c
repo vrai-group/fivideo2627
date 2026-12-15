@@ -29,19 +29,19 @@ int main(void)
     printf("Colonna: ");
     scanf("%d", &colonna);
 
-    // TODO 1: Controlla che 0 <= riga < 3 e 0 <= colonna < 3
-    // TODO 2: Controlla che la cella sia libera, cioe' griglia[riga][colonna] == '.'
-    // Metti il risultato in 'valida': 1 se la mossa va bene, 0 altrimenti.
-    // Se la mossa non e' valida, il programma deve stampare "Mossa non valida"
-    int valida = 0;
-    /* TODO: scrivi qui i controlli e assegna il valore giusto a 'valida' */
+    /* valida e' un flag: 1 se la mossa va bene, 0 altrimenti.
+     * I controlli sui limiti vengono prima: grazie allo short-circuit
+     * di &&, griglia[riga][colonna] viene letto solo se riga e colonna
+     * sono dentro la griglia. */
+    int valida = (riga >= 0 && riga < 3 &&
+                  colonna >= 0 && colonna < 3 &&
+                  griglia[riga][colonna] == '.');
 
     if (!valida) {
         printf("Mossa non valida\n");
         return 0;
     }
 
-    // TODO 3: Inserisci 'X' nella posizione scelta e ristampa la griglia
     griglia[riga][colonna] = 'X';
     stampaGriglia(griglia);
 
