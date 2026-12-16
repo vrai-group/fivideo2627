@@ -1,30 +1,39 @@
+// file: 03-copia-file.c
 #include <stdio.h>
 
-int main(void)
-{
-    /* Due descrittori: 'sorgente' per il file da leggere,
-       'destinazione' per il file da scrivere. */
-    FILE *sorgente;
-    FILE *destinazione;
+int main(void) {
+  /* Due descrittori: 'sorgente' per il file da leggere,
+     'destinazione' per il file da scrivere. */
+  /* Apertura del file sorgente in lettura ("r") */
+  FILE *sorgente = fopen("testo.txt", "r");
+  if (sorgente == NULL) {
+    fprintf(stderr, "Errore nell'apertura del file sorgente\n");
+    return 1;
+  }
 
-    /* TODO 1: Apri "testo.txt" in lettura con fopen(), modalita' "r",
-       e salvalo in 'sorgente'. */
+  /* Apertura del file destinazione in scrittura ("w"):
+     se non esiste viene creato; se esiste gia', viene azzerato */
+  FILE *destinazione = fopen("copia.txt", "w");
+  if (destinazione == NULL) {
+    fprintf(stderr, "Errore nell'apertura del file destinazione\n");
+    fclose(sorgente); // Chiude il primo file gia' aperto prima di uscire
+    return 1;
+  }
 
-    /* TODO 2: Apri "copia.txt" in scrittura con fopen(), modalita' "w",
-       e salvalo in 'destinazione'. Attenzione: la modalita' "w" crea
-       il file se non esiste, ma lo azzera se esiste gia'. */
+  /* Copia carattere per carattere da sorgente a destinazione:
+     leggi 'sorgente' con fgetc() fino a EOF e scrivi ogni carattere
+     in 'destinazione' con fputc(). Il carattere letto di volta in
+     volta e' una variabile temporanea: 'int c;' (int, non char,
+     perche' EOF non e' un carattere). */
 
-    /* TODO 3: Leggi 'sorgente' carattere per carattere con fgetc() fino
-       a EOF, e scrivi ogni carattere in 'destinazione' con fputc().
-       Il carattere letto di volta in volta e' una variabile temporanea:
-       dichiarala come 'int c;' (int, non char, perche' EOF non e' un carattere). */
-
-    /* TODO 4: Quando hai finito, chiudi entrambi i file con fclose(). */
-
-    (void)sorgente;
-    (void)destinazione;
-    printf("TODO: copia testo.txt in copia.txt con fgetc() e fputc().\n");
-    return 0;
+  int ch = 0;
+  while ((ch = fgetc(sorgente)) != EOF) {
+    fputc(ch, destinazione);
+  }
+  /* Chiusura di entrambi i file */
+  fclose(sorgente);
+  fclose(destinazione);
+  return 0;
 }
 
 /* BONUS: dopo ogni fopen(), controlla che l'apertura sia riuscita:
